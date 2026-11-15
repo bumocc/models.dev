@@ -1,0 +1,27 @@
+# Bumo Router (China) — OpenAI-compatible Chat Completions relay at https://router.bumo.cc/v1.
+# Catalog & CNY prices: https://router.bumo.cc/api/v1/models (accessed 2026-11-15); docs: https://bumo.cc/docs/api
+# CNY→USD rate: 6.689676, 2026-11-15, source: https://open.er-api.com/v6/latest/USD (rounded to 8 decimals)
+# CNY per 1M tokens: input 1 / output 4 / cache read 0.1 (flat rate).
+# Effort: reasoning_effort = low|medium|high|xhigh|max (default max; always-on thinking on MiniMax CN, see providers/minimax-cn/models/MiniMax-M3.1-Flash.toml; live probe 2026-11-15 returned reasoning_content)
+schema = 2
+base_model = "minimax/MiniMax-M3.1-Flash"
+
+[capabilities]
+tools = { supported = true, choice = ["auto"] }
+reasoning = { supported = true, default = { type = "effort", value = "max" }, effort = ["low", "medium", "high", "xhigh", "max"] }
+structured_output = false
+stream_usage = true
+cache = { implicit = { min_tokens = 512 } }
+
+[limit]
+output = 524_288
+
+[api.chat-completions]
+compatibility = { reasoning_field = "reasoning_content" }
+
+[cost.text.input]
+price = 0.14948407
+cache = { read = 0.01494841 }
+
+[cost.text.output]
+price = 0.59793628

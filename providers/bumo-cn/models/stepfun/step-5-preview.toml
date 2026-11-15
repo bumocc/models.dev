@@ -1,0 +1,26 @@
+# Bumo Router (China) — OpenAI-compatible Chat Completions relay at https://router.bumo.cc/v1.
+# Catalog & CNY prices: https://router.bumo.cc/api/v1/models (accessed 2026-11-15); docs: https://bumo.cc/docs/api
+# CNY→USD rate: 6.689676, 2026-11-15, source: https://open.er-api.com/v6/latest/USD (rounded to 8 decimals)
+# CNY per 1M tokens: input 7 / output 20 / cache read 0.7 (flat rate).
+# Effort: reasoning_effort = low|medium|high (forwarded unchanged to api.stepfun.com/v1, see providers/stepfun/models/step-5-preview.toml; live probe 2026-11-15 returned reasoning_content)
+schema = 2
+base_model = "stepfun/step-5-preview"
+
+[capabilities]
+reasoning = { supported = true, effort = ["low", "medium", "high"] }
+structured_output = true
+stream_usage = true
+cache = { implicit = { min_tokens = 256 } }
+
+[limit]
+output = 65_536
+
+[api.chat-completions]
+compatibility = { reasoning_field = "reasoning_content", max_tokens_field = "max_tokens" }
+
+[cost.text.input]
+price = 1.04638849
+cache = { read = 0.10463885 }
+
+[cost.text.output]
+price = 2.98968141

@@ -1,0 +1,22 @@
+# Bumo Router (China) — OpenAI-compatible Chat Completions relay at https://router.bumo.cc/v1.
+# Catalog & CNY prices: https://router.bumo.cc/api/v1/models (accessed 2026-11-15); docs: https://bumo.cc/docs/api
+# CNY→USD rate: 6.689676, 2026-11-15, source: https://open.er-api.com/v6/latest/USD (rounded to 8 decimals)
+# CNY per 1M tokens: input 6 / output 18 / cache read 0.3 (flat rate).
+# Effort: reasoning_effort = none|high (default high; none disables thinking, verified live 2026-11-15 on router.bumo.cc; see providers/tencent-tokenhub/models/hy4.toml)
+schema = 2
+base_model = "tencent/hy4"
+
+[capabilities]
+reasoning = { supported = true, default = { type = "effort", value = "high" }, effort = ["none", "high"] }
+stream_usage = true
+cache = { implicit = true }
+
+[api.chat-completions]
+compatibility = { reasoning_field = "reasoning_content" }
+
+[cost.text.input]
+price = 0.89690442
+cache = { read = 0.04484522 }
+
+[cost.text.output]
+price = 2.69071327

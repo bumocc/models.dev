@@ -1,0 +1,40 @@
+# Bumo Router (China) — OpenAI-compatible Chat Completions relay at https://router.bumo.cc/v1.
+# Catalog & CNY prices: https://router.bumo.cc/api/v1/models (accessed 2026-11-15); docs: https://bumo.cc/docs/api
+# CNY→USD rate: 6.689676, 2026-11-15, source: https://open.er-api.com/v6/latest/USD (rounded to 8 decimals)
+# CNY per 1M tokens (verified against Bumo Router's published /api/v1/models catalog):
+# ≤512K input 4.2 / output 16.8 / cache read 0.84; >512K input 8.4 / output 33.6 / cache read 1.68.
+# Note: Bumo Router's published CN catalog rate for MiniMax-M3 is 4.2/16.8/0.84 CNY (≤512K) and 8.4/33.6/1.68 CNY (>512K).
+# Toggle: thinking.type = adaptive|disabled (default on on Chat Completions; live probe 2026-11-15 on router.bumo.cc:
+#   omitted returned <think> reasoning, thinking = { type = "disabled" } suppressed <think>, and reasoning_split = true separated reasoning_content)
+schema = 2
+base_model = "minimax/MiniMax-M3"
+
+[capabilities]
+tools = { supported = true, choice = ["auto"] }
+reasoning = { supported = true, default = { type = "toggle", value = true }, toggle = true }
+structured_output = false
+stream_usage = true
+cache = { implicit = { min_tokens = 512 } }
+
+[limit]
+context = 1_000_000
+output = 524_288
+
+[api.chat-completions]
+compatibility = { reasoning_field = "reasoning_content" }
+
+[cost.text.input]
+price = 0.6278331
+cache = { read = 0.12556662 }
+
+[[cost.text.input.overrides]]
+when = { context = { gt = 512_000 } }
+price = 1.25566619
+cache = { read = 0.25113324 }
+
+[cost.text.output]
+price = 2.51133239
+
+[[cost.text.output.overrides]]
+when = { context = { gt = 512_000 } }
+price = 5.02266477

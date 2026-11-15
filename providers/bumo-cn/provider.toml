@@ -1,0 +1,12 @@
+# Bumo Router (China) is the domestic China endpoint of Bumo Router, exposing an
+# OpenAI-compatible Chat Completions API at https://router.bumo.cc/v1 and billing
+# in CNY. Models, tiers and CNY prices are read from the public catalog
+# https://router.bumo.cc/api/v1/models (accessed 2026-11-15) and converted to USD
+# at CNY/USD = 6.689676 (https://open.er-api.com/v6/latest/USD, 2026-11-15).
+# Docs: https://bumo.cc/docs/api
+name = "Bumo Router (China)"
+env = ["BUMO_CN_API_KEY"]
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+api = "https://router.bumo.cc/v1"
+doc = "https://bumo.cc/docs/api"

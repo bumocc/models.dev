@@ -1,0 +1,26 @@
+# Bumo Router (China) — OpenAI-compatible Chat Completions relay at https://router.bumo.cc/v1.
+# Catalog & CNY prices: https://router.bumo.cc/api/v1/models (accessed 2026-11-15); docs: https://bumo.cc/docs/api
+# CNY→USD rate: 6.689676, 2026-11-15, source: https://open.er-api.com/v6/latest/USD (rounded to 8 decimals)
+# CNY per 1M tokens: input 3 / output 6 / cache read 0.025 (flat rate).
+# Toggle: thinking.type = enabled|disabled (default enabled; forwarded unchanged to api.xiaomimimo.com/v1, see providers/xiaomi/models/mimo-v2.6-pro.toml; live probe 2026-11-15 returned reasoning_content)
+schema = 2
+base_model = "xiaomi/mimo-v2.6-pro"
+
+[capabilities]
+tools = { supported = true, strict = true, choice = ["auto"] }
+reasoning = { supported = true, default = { type = "toggle", value = true }, toggle = true }
+structured_output = true
+top_k = false
+stream_usage = true
+cache = { implicit = true }
+
+[api.chat-completions]
+compatibility = { reasoning_field = "reasoning_content" }
+capabilities = { system_updates = true }
+
+[cost.text.input]
+price = 0.44845221
+cache = { read = 0.0037371 }
+
+[cost.text.output]
+price = 0.89690442
