@@ -1,0 +1,26 @@
+# Bumo Router (China) — OpenAI-compatible Chat Completions relay at https://router.bumo.cc/v1.
+# Catalog & CNY prices: https://router.bumo.cc/api/v1/models (accessed 2026-11-15); docs: https://bumo.cc/docs/api
+# CNY→USD rate: 6.689676, 2026-11-15, source: https://open.er-api.com/v6/latest/USD (rounded to 8 decimals)
+# CNY per 1M tokens: input 0.8 / output 2.7 / cache read 0.1 / explicit cache write 1.25 (flat rate).
+# Toggle: enable_thinking = true|false (hybrid thinking on Alibaba Bailian, see providers/alibaba-cn/models/qwen3.8-flash.toml)
+# Effort: reasoning_effort = low|medium|xhigh (default xhigh)
+# Budget: thinking_budget (max 262144; live probe 2026-11-15 returned reasoning_content)
+schema = 2
+base_model = "alibaba/qwen3.8-flash"
+
+[capabilities]
+tools = { supported = true, choice = ["auto", "none", "tool"] }
+reasoning = { supported = true, default = { type = "effort", value = "xhigh" }, toggle = true, effort = ["low", "medium", "xhigh"], budget = { max = 262_144 } }
+structured_output = true
+stream_usage = true
+cache = { implicit = { min_tokens = 1_024 }, explicit = { ttl = ["5m"], max_breakpoints = 4, targets = ["system", "messages"], min_tokens = 1_024 } }
+
+[api.chat-completions]
+compatibility = { reasoning_field = "reasoning_content" }
+
+[cost.text.input]
+price = 0.11958726
+cache = { read = 0.01494841, explicit = { write = 0.18685509 } }
+
+[cost.text.output]
+price = 0.40360699

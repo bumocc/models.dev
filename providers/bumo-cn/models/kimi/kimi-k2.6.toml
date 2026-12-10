@@ -1,0 +1,30 @@
+# Bumo Router (China) — OpenAI-compatible Chat Completions relay at https://router.bumo.cc/v1.
+# Catalog & CNY prices: https://router.bumo.cc/api/v1/models (accessed 2026-11-15); docs: https://bumo.cc/docs/api
+# CNY→USD rate: 6.689676, 2026-11-15, source: https://open.er-api.com/v6/latest/USD (rounded to 8 decimals)
+# CNY per 1M tokens: input 6.5 / output 27 / cache read 1.1 (flat rate).
+# Toggle: thinking.type = enabled|disabled (default enabled; Moonshot CN api.moonshot.cn, see providers/moonshotai-cn/models/kimi-k2.6.toml; live probe 2026-11-15 returned reasoning_content)
+# Sampling: Moonshot CN fixes temperature and top_p and Bumo Router strips custom sampling params before forwarding.
+schema = 2
+base_model = "moonshotai/kimi-k2.6"
+
+[capabilities]
+tools = { supported = true, strict = true, choice = ["auto", "none", "required", "tool"] }
+reasoning = { supported = true, default = { type = "toggle", value = true }, toggle = true }
+structured_output = true
+system_updates = true
+temperature = false
+top_p = false
+top_k = false
+stream_usage = true
+prompt_cache_key = true
+cache = { implicit = true }
+
+[api.chat-completions]
+compatibility = { reasoning_field = "reasoning_content" }
+
+[cost.text.input]
+price = 0.97164646
+cache = { read = 0.16443248 }
+
+[cost.text.output]
+price = 4.03606991

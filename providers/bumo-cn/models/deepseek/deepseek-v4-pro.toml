@@ -1,0 +1,38 @@
+# Bumo Router (China) — OpenAI-compatible Chat Completions relay at https://router.bumo.cc/v1.
+# Catalog & CNY prices: https://router.bumo.cc/api/v1/models (accessed 2026-11-15); docs: https://bumo.cc/docs/api
+# CNY→USD rate: 6.689676, 2026-11-15, source: https://open.er-api.com/v6/latest/USD (rounded to 8 decimals)
+# CNY per 1M tokens: off-peak input 4.5 / output 13.5 / cache read 0.15; peak (2x) input 9 / output 27 / cache read 0.3.
+# Peak hours in catalog `peak_hours`: Mon-Fri 09:00-12:00 and 14:00-18:00 UTC+8 (01:00-04:00 and 06:00-10:00 UTC),
+# with no holiday exclusions configured on this host. Base prices are off-peak and the multiplier doubles them at peak.
+# Toggle: thinking.type = enabled|disabled (default enabled)
+# Effort: reasoning_effort = low|high|max (default high; forwarded unchanged to api.deepseek.com, see providers/deepseek/models/deepseek-v4-pro.toml; live probe 2026-11-15 returned reasoning_content)
+schema = 2
+base_model = "deepseek/deepseek-v4-pro-0813"
+name = "DeepSeek V4 Pro"
+
+[capabilities]
+tools = { supported = true, choice = ["auto", "none", "required", "tool"] }
+reasoning = { supported = true, default = { type = "effort", value = "high" }, toggle = true, effort = ["low", "high", "max"] }
+structured_output = true
+top_k = false
+stream_usage = true
+cache = { implicit = true }
+
+[limit]
+context = 1_048_576
+output = 393_216
+
+[api.chat-completions]
+compatibility = { reasoning_field = "reasoning_content", max_tokens_field = "max_tokens" }
+
+[cost.text.input]
+price = 0.67267832
+cache = { read = 0.02242261 }
+
+[cost.text.output]
+price = 2.01803495
+reasoning = 2.01803495
+
+[[cost.multipliers]]
+when = { utc_days = { in = ["mon", "tue", "wed", "thu", "fri"] }, any = [{ all = [{ utc_hours = { gte = "01:00" } }, { utc_hours = { lt = "04:00" } }] }, { all = [{ utc_hours = { gte = "06:00" } }, { utc_hours = { lt = "10:00" } }] }] }
+factor = 2

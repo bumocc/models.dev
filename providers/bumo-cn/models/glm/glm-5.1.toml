@@ -1,0 +1,25 @@
+# Bumo Router (China) — OpenAI-compatible Chat Completions relay at https://router.bumo.cc/v1.
+# Catalog & CNY prices: https://router.bumo.cc/api/v1/models (accessed 2026-12-11); docs: https://bumo.cc/docs/api
+# CNY→USD rate: 6.6722, 2026-12-10, source: https://api.frankfurter.dev/v1/latest?base=USD&symbols=CNY (rounded to 8 decimals)
+# CNY per 1M tokens: input 6 / output 24 / cache read 1.3.
+schema = 2
+base_model = "zhipuai/glm-5.1"
+
+[capabilities]
+tools = { supported = true, choice = ["auto", "none"] }
+reasoning = { supported = true }
+stream_usage = true
+cache = { implicit = true }
+
+[limit]
+context = 200_000
+
+[api.chat-completions]
+compatibility = { reasoning_field = "reasoning_content" }
+
+[cost.text.input]
+price = 0.89925362
+cache = { read = 0.19483828 }
+
+[cost.text.output]
+price = 3.59701448
